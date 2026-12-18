@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-17 00:00Z (pin roadmap_progress boundary behaviours)
+Last updated: 2026-12-18 18:45Z (document evidence fence length rule)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 111 | 124 | 90% |
+| 9 (backlog) | Backlog | 115 | 128 | 90% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -382,7 +382,7 @@ families.
 - [x] **9.105** Pin `rules_root` boundary behaviour in `tests/unit/test_cli_rules_root_boundary.py`: packaged rules win, checkout fallback and missing packaged roles file (#219).
 - [x] **9.106** Pin `sync_readme.main` boundary behaviour in `tests/unit/test_sync_readme_main_boundary.py`: zero on success, one on check mismatch and check flag passed through (#217).
 - [x] **9.107** Pin `sync_prose` boundary behaviour in `tests/unit/test_sync_readme_sync_prose_boundary.py`: current text, stale rewrite and missing markers (#215).
-- [x] **9.124** Document the evidence fence length rule in `docs/report-summary-fencing.md`: the fence is one backtick longer than the longest run in the content with a floor of three, because evidence is attacker-controlled text and a shorter fence could be closed by a payload (#144). S. Deps: 3.6. Done when: the page states the rule, the floor, the attacker-controlled-text reason with the `AGENTS.md` section 4 reference, a four-backtick example, and links `tests/unit/test_report.py`, and this row is ticked. (done 2026-12-17 00:00: added `docs/report-summary-fencing.md` and ticked this row; no code changed.)
+- [x] **9.128** Document the evidence fence length rule in `docs/report-summary-fencing.md`: the fence is one backtick longer than the longest run in the content with a floor of three, because evidence is attacker-controlled text and a shorter fence could be closed by a payload (#144). S. Deps: 3.6. Done when: the page states the rule, the floor, the attacker-controlled-text reason with the `AGENTS.md` section 4 reference, a four-backtick example, and links `tests/unit/test_report.py`, and this row is ticked. (done 2026-12-17 00:00: added `docs/report-summary-fencing.md` and ticked this row; no code changed.)
 - [x] **9.108** Pin `build` boundary behaviour in `tests/unit/test_bypass_probe_build_boundary.py`: single root file, nested payload and clean commit log (#177).
 - [x] **9.109** Pin `main` boundary behaviour in `tests/unit/test_bypass_probe_main_boundary.py`: missing script, all bypassed and caught case exit codes (#182).
 - [x] **9.110** Pin `_percent` boundary behaviour in `tests/unit/test_roadmap_progress_percent_boundary.py`: representative, zero, full and rounding cases (#194).
@@ -402,6 +402,11 @@ families.
 - [x] **9.121** Pin `_title` boundary behaviour in `tests/unit/test_roadmap_progress_title.py`: parenthetical suffix stripped, plain and leading-parenthetical names kept (#196).
 - [x] **9.122** Pin `counts` boundary behaviour in `tests/unit/test_roadmap_progress_counts.py`: minimal checklist, backlog excluded from readiness, gates counted and missing-phase refusal (#197).
 - [x] **9.123** Pin `render` boundary behaviour in `tests/unit/test_roadmap_progress_render.py`: backlog after phases, gates last and empty row list (#198).
+
+- [x] **9.124** Pin `count_tests` boundary behaviour in `tests/unit/test_sync_readme_count_tests_boundary.py`: collected count, skipped subtraction and fallback when pytest is unavailable (#212).
+- [x] **9.125** Pin `generate_metrics_table` boundary behaviour in `tests/unit/test_sync_readme_generate_metrics_table_boundary.py`: zero counts and representative counts (#213).
+- [x] **9.126** Pin `build_badge_json` boundary behaviour in `tests/unit/test_sync_readme_build_badge_json_boundary.py`: empty strings and representative values (#214).
+- [x] **9.127** Pin `sync` boundary behaviour in `tests/unit/test_sync_readme_sync_boundary.py`: check passes on current files and fails on stale README (#216).
 
 ## 6. Dependency map (critical path)
 
@@ -446,7 +451,8 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
-| 2026-12-17 00:00 | Close #144: document the evidence fence rule, its floor of three and the attacker-controlled text defence in `docs/report-summary-fencing.md`. | 9.124 |
+| 2026-12-18 18:45 | Close #144: document the evidence fence rule, its floor of three and the attacker-controlled text defence in `docs/report-summary-fencing.md`. | 9.128 |
+| 2026-12-17 23:55 | Close #212, #213, #214 and #216: add focused boundary tests for `count_tests`, `generate_metrics_table`, `build_badge_json` and `sync`. | 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-17 00:00 | Close #193, #196, #197 and #198: add focused boundary tests for `Count.row`, `_title`, `counts` and `render` in `scripts/roadmap_progress.py`. | 9.120, 9.121, 9.122, 9.123 |
 | 2026-12-17 09:25 | Close #165, #166, #178 and #179: add focused boundary tests for `render_telemetry`, `render_json`, `install_script` and `commit`. | 9.116, 9.117, 9.118, 9.119 |
 | 2026-12-17 09:17 | Close #169, #170, #180 and #181: add focused boundary tests for `build_site.main`, `bypass_probe._join`, `bypass_probe.scan` and `bypass_probe.still_parses`. | 9.112, 9.113, 9.114, 9.115 |
