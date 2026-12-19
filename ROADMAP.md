@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-18T23:59Z (PR #247: tasks 9.129 to 9.132)
+Last updated: 2026-12-18T23:59Z (PR #248: tasks 9.133 to 9.136)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 118 | 131 | 90% |
+| 9 (backlog) | Backlog | 122 | 135 | 90% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -410,6 +410,10 @@ families.
 - [x] **9.130** Pin `_file_counts` boundary behaviour in `tests/unit/test_cli_file_counts_boundary.py`: Call the function directly: empty index, a hashed entry counted as read, a skip that kept its digest counted as skipped, and a skip total off by one in either direction (#230).
 - [x] **9.131** Pin `run_scan` boundary behaviour in `tests/unit/test_cli_run_scan_boundary.py`: Call the function directly: a finding at and below the threshold, an explicit threshold over the policy's, keep narrowing the exit code, and a repository or flag refused before the scan (#231).
 - [x] **9.132** Pin `_checked_config_path` boundary behaviour in `tests/unit/test_cli_checked_config_path_boundary.py`: Call the function directly: the value returned unchanged, symlinks inside and outside the tree, and the lexical check as its own gate (#232).
+- [x] **9.133** Pin `replace_block` boundary behaviour in `tests/unit/test_roadmap_progress_replace_block_boundary.py`: adjacent empty markers and replacement that keeps surrounding text (#199).
+- [x] **9.134** Pin `main` boundary behaviour in `tests/unit/test_roadmap_progress_main_boundary.py`: exit 0 after write and exit 1 on a `--check` mismatch (#200).
+- [x] **9.135** Pin `count_rules` boundary behaviour in `tests/unit/test_sync_readme_count_rules_boundary.py`: missing rules directory fallback and rule count across TOML files (#209).
+- [x] **9.136** Pin `count_families` boundary behaviour in `tests/unit/test_sync_readme_count_families_boundary.py`: missing rules directory and TOML file count (#210).
 
 ## 6. Dependency map (critical path)
 
@@ -454,6 +458,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-18 12:00 | Close #199, #200, #209 and #210: add focused boundary tests for `replace_block`, `main`, `count_rules` and `count_families` in the scripts. | 9.133, 9.134, 9.135, 9.136 |
 | 2026-12-18 07:41 | Close #232: add a focused boundary test for `_checked_config_path`. | 9.132 |
 | 2026-12-18 07:40 | Close #231: add a focused boundary test for `run_scan`. | 9.131 |
 | 2026-12-18 07:39 | Close #230: add a focused boundary test for `_file_counts`. | 9.130 |
