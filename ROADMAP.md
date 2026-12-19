@@ -1,6 +1,6 @@
 # ROADMAP: Airlock
 
-Last updated: 2026-12-18T23:59Z (PR #248: tasks 9.133 to 9.136)
+Last updated: 2026-12-18T23:59Z (PR #245: task 9.128)
 
 Roadmap version: 1
 
@@ -43,7 +43,7 @@ The repository is 100% ready when every task in Phases 0 to 8 is done and every 
 | 6 | Stellar detectors | 0 | 5 | 0% |
 | 7 | Hardening and edge cases | 4 | 13 | 31% |
 | 8 | Release v0.2.0 and community | 2 | 6 | 33% |
-| 9 (backlog) | Backlog | 122 | 135 | 90% |
+| 9 (backlog) | Backlog | 123 | 136 | 90% |
 | **Phases 0 to 8** | **Readiness total** | **46** | **95** | **48%** |
 | Gates | G1 to G10 | 0 | 10 | 0% |
 <!-- PROGRESS:END -->
@@ -382,6 +382,7 @@ families.
 - [x] **9.105** Pin `rules_root` boundary behaviour in `tests/unit/test_cli_rules_root_boundary.py`: packaged rules win, checkout fallback and missing packaged roles file (#219).
 - [x] **9.106** Pin `sync_readme.main` boundary behaviour in `tests/unit/test_sync_readme_main_boundary.py`: zero on success, one on check mismatch and check flag passed through (#217).
 - [x] **9.107** Pin `sync_prose` boundary behaviour in `tests/unit/test_sync_readme_sync_prose_boundary.py`: current text, stale rewrite and missing markers (#215).
+- [x] **9.128** Document the evidence fence length rule in `docs/report-summary-fencing.md`: the fence is one backtick longer than the longest run in the content with a floor of three, because evidence is attacker-controlled text and a shorter fence could be closed by a payload (#144). S. Deps: 3.6. Done when: the page states the rule, the floor, the attacker-controlled-text reason with the `AGENTS.md` section 4 reference, a four-backtick example, and links `tests/unit/test_report.py`, and this row is ticked. (done 2026-12-17 00:00: added `docs/report-summary-fencing.md` and ticked this row; no code changed.)
 - [x] **9.108** Pin `build` boundary behaviour in `tests/unit/test_bypass_probe_build_boundary.py`: single root file, nested payload and clean commit log (#177).
 - [x] **9.109** Pin `main` boundary behaviour in `tests/unit/test_bypass_probe_main_boundary.py`: missing script, all bypassed and caught case exit codes (#182).
 - [x] **9.110** Pin `_percent` boundary behaviour in `tests/unit/test_roadmap_progress_percent_boundary.py`: representative, zero, full and rounding cases (#194).
@@ -458,6 +459,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-18 18:45 | Close #144: document the evidence fence rule, its floor of three and the attacker-controlled text defence in `docs/report-summary-fencing.md`. | 9.128 |
 | 2026-12-18 12:00 | Close #199, #200, #209 and #210: add focused boundary tests for `replace_block`, `main`, `count_rules` and `count_families` in the scripts. | 9.133, 9.134, 9.135, 9.136 |
 | 2026-12-18 07:41 | Close #232: add a focused boundary test for `_checked_config_path`. | 9.132 |
 | 2026-12-18 07:40 | Close #231: add a focused boundary test for `run_scan`. | 9.131 |
